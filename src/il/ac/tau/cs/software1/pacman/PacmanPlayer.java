@@ -16,11 +16,10 @@ public class PacmanPlayer extends PacmanGameObject {
 
 	// TODO (Question 12): remove this field. The InventoryComponent should be added to the
 	// player like any other component, and looked up when it is needed.
-	private InventoryComponent inventoryComponent = new InventoryComponent();
-
+	
 	public PacmanPlayer(PacmanGridComponent initialPosition) {
 		super(initialPosition);
-		addComponent(new ImageComponent("player", DEPTH));
+		addComponent(new InventoryComponent());
 		// TODO (Question 12): add an InventoryComponent to the player
 	}
 
@@ -39,6 +38,7 @@ public class PacmanPlayer extends PacmanGameObject {
 	public void onHit(GameObject other) {
 		// No matter what, stop moving in a penetrating direction
 		// After making a step and entering into collision, return one step back - and stop moving
+		InventoryComponent inventoryComponent = getComponent(InventoryComponent.class);
 		if (other instanceof PacmanObstacle) {
 			velocityComponent.velocity.x *= -1.f;
 			velocityComponent.velocity.y *= -1.f;
@@ -60,10 +60,7 @@ public class PacmanPlayer extends PacmanGameObject {
 		}
 	}
 
-	// TODO (Question 12): remove this method
-	public InventoryComponent getInventoryComponent() {
-		return inventoryComponent;
-	}
+
 
 	public void addScore(int bonus) {
 		score += bonus;
